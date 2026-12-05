@@ -98,6 +98,7 @@
  },
  "paper_ink": "#1F2226",
  "ui_panel_9slice": {
-  "border": 40
+  "border": 80,
+  "scale": 0.5
  }
 }
