@@ -1,0 +1,104 @@
+{
+ "flowers": [
+  {
+   "id": "f_red",
+   "color": "#d9534f",
+   "symbol": "●",
+   "name_ko": "붉은 양귀비"
+  },
+  {
+   "id": "f_yellow",
+   "color": "#f0c419",
+   "symbol": "▲",
+   "name_ko": "노란 연령초"
+  },
+  {
+   "id": "f_blue",
+   "color": "#3b7dd8",
+   "symbol": "■",
+   "name_ko": "파란 수국 꽃"
+  },
+  {
+   "id": "f_purple",
+   "color": "#8e5ad6",
+   "symbol": "★",
+   "name_ko": "보라 도라지꽃"
+  },
+  {
+   "id": "f_orange",
+   "color": "#f08a24",
+   "symbol": "✚",
+   "name_ko": "주황 십자꽃"
+  },
+  {
+   "id": "f_pink",
+   "color": "#f08bb4",
+   "symbol": "♥",
+   "name_ko": "분홍 금낭화"
+  },
+  {
+   "id": "f_sky",
+   "color": "#7cc6e8",
+   "symbol": "◆",
+   "name_ko": "하늘색 마름모꽃"
+  },
+  {
+   "id": "f_lime",
+   "color": "#9ccc4a",
+   "symbol": "♣",
+   "name_ko": "연두 클로버꽃"
+  },
+  {
+   "id": "f_magenta",
+   "color": "#c2408c",
+   "symbol": "♠",
+   "name_ko": "자홍 푸크시아"
+  },
+  {
+   "id": "f_coral",
+   "color": "#f27d6b",
+   "symbol": "☀",
+   "name_ko": "산호색 거베라"
+  },
+  {
+   "id": "f_lavender",
+   "color": "#b7a4e8",
+   "symbol": "✿",
+   "name_ko": "라벤더 벚꽃"
+  },
+  {
+   "id": "f_night",
+   "color": "#f6f3ea",
+   "symbol": "☾",
+   "name_ko": "밤에 피는 흰 꽃"
+  }
+ ],
+ "flower_versions": {
+  "engrave": "놋쇠 음각용 단색 실루엣",
+  "water": "종이용 수채",
+  "pressed": "눌러 말린 꽃"
+ },
+ "palette": {
+  "ink_navy": "#14181F",
+  "walnut": "#5A3D28",
+  "brass": "#B8923A",
+  "paper": "#EFE6D2",
+  "amber": "#F2B866",
+  "eleanor_rose": "#C98A9A",
+  "brand_gold": "#F0C419",
+  "study_green": "#2F4A3A",
+  "greenhouse_brick": "#A5553A",
+  "leaf": "#5E8A4A"
+ },
+ "engrave_text": {
+  "font": "Noto Serif KR Bold (대체: 나눔명조)",
+  "fill": "#3A2616",
+  "highlight_br": "#ECCE84",
+  "shadow_tl": "rgba(0,0,0,0.35)"
+ },
+ "paper_ink": "#1F2226",
+ "ui_panel_9slice": {
+  "border": 80,
+  "scale": 0.5
+ }
+}
