@@ -71,6 +71,12 @@
    "color": "#f6f3ea",
    "symbol": "☾",
    "name_ko": "밤에 피는 흰 꽃"
+  },
+  {
+   "id": "f_dia",
+   "color": "#f4eedf",
+   "symbol": "◆",
+   "name_ko": "마름모 흰 꽃"
   }
  ],
  "flower_versions": {
