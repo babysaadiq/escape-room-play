@@ -1,1 +1,0 @@
-import{a as e,i as t,o as n}from"./main-xJlIgd8a.js";var r=class extends n{async openAppStore(){throw this.createUnimplementedException()}async requestReview(){throw this.createUnimplementedException()}createUnimplementedException(){return new t(`This plugin method is not implemented on this platform.`,e.Unimplemented)}};export{r as AppReviewWeb};
