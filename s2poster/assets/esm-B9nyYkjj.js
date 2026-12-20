@@ -1,0 +1,2 @@
+const __vite__mapDeps=(i,m=__vite__mapDeps,d=(m.f||(m.f=["assets/web-fapq_1py.js","assets/main-DGu796u7.js","assets/index-C43ZHe7S.js"])))=>i.map(i=>d[i]);
+import{c as e}from"./main-DGu796u7.js";import{t}from"./index-C43ZHe7S.js";var n=e(`App`,{web:()=>t(()=>import(`./web-fapq_1py.js`).then(e=>new e.AppWeb),__vite__mapDeps([0,1,2]))});export{n as App};
