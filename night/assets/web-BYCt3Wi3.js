@@ -1,1 +1,0 @@
-import{S as e,b as t,x as n}from"./main-bEGsOJwr.js";var r=class extends e{async openAppStore(){throw this.createUnimplementedException()}async requestReview(){throw this.createUnimplementedException()}createUnimplementedException(){return new t(`This plugin method is not implemented on this platform.`,n.Unimplemented)}};export{r as AppReviewWeb};
