@@ -1,2 +1,0 @@
-const __vite__mapDeps=(i,m=__vite__mapDeps,d=(m.f||(m.f=["assets/web-Dvt6swop.js","assets/main-UKA40isR.js","assets/index-keISRFMs.js"])))=>i.map(i=>d[i]);
-import{c as e}from"./main-UKA40isR.js";import{t}from"./index-keISRFMs.js";var n=e(`Browser`,{web:()=>t(()=>import(`./web-Dvt6swop.js`).then(e=>new e.BrowserWeb),__vite__mapDeps([0,1,2]))});export{n as Browser};
