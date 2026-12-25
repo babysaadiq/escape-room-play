@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><title>시즌 2 대표 게임 시험판</title>
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=IBM+Plex+Sans+KR:wght@400;500;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#8fe3d0,#0b2b29);--ink:light-dark(#0f2422,#e9fbf6);--soft:light-dark(#74d2bd,#134440);--hot:#ff5a4e;--scr:#fffdf8;--si:#17211f;--sm:#e9ece6;--mint:#1fae93}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "IBM Plex Sans KR",sans-serif;overflow-x:clip;word-break:keep-all}
+header,main{max-width:1000px;margin:auto;padding:20px 16px 0}
+h1{font:400 clamp(30px,6vw,44px)/1.1 "Black Han Sans",sans-serif;margin:0 0 12px}
+h2{font:400 26px/1.15 "Black Han Sans",sans-serif;margin:0 0 8px}
+p{margin:0 0 10px;max-width:60ch}
+nav{display:flex;gap:8px;overflow-x:auto;padding-bottom:8px}
+button{font:inherit;color:inherit;border:0;cursor:pointer;min-height:44px;border-radius:10px;touch-action:manipulation}
+button:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+nav button{flex:none;padding:8px 14px;background:var(--soft);font-weight:500}#tabs{display:grid;grid-template-columns:repeat(5,auto);max-width:480px;gap:6px}#tabs button{padding:8px 4px}#sub button{background:none;border:2px solid var(--soft)}nav#sub button[aria-pressed=true]{background:var(--soft);color:var(--ink);border-color:var(--ink)}
+nav button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+main{display:grid;grid-template-columns:minmax(0,390px) minmax(0,1fr);gap:32px;align-items:start;padding-bottom:48px}
+#dev{background:#17211f;border-radius:34px;padding:12px;box-shadow:0 14px 0 -4px #0003}
+#scr{background:var(--scr);color:var(--si);border-radius:24px;padding:16px 14px;min-height:480px;display:flex;flex-direction:column;gap:12px}
+.bar{display:flex;justify-content:space-between;align-items:center;font-weight:700}
+.bar span:last-child{color:#a12c23}
+.go{background:var(--mint);color:#fff;font-weight:700;padding:10px 16px;background:#0f7f6a}
+.lite{background:var(--sm);padding:8px 12px}
+.row{display:flex;gap:8px;flex-wrap:wrap}.row>*{flex:1}
+#new{background:var(--ink);color:var(--bg);font-weight:700;padding:10px 20px}
+#msg{min-height:48px;font-weight:700}
+#msg.bad{color:#b3261e}#msg.ok{color:#0f6b59}
+.grid{display:grid;gap:3px;touch-action:none;user-select:none;-webkit-user-select:none}
+svg{display:block;width:100%;touch-action:none;user-select:none;-webkit-user-select:none}
+.step{display:grid;grid-template-columns:1fr 44px 36px 44px;align-items:center;text-align:center;gap:4px;border-bottom:1px solid var(--sm);padding:4px 0}
+.step b:first-child{text-align:start}.step button{background:var(--sm);font-size:20px}
+.ev{display:grid;grid-template-columns:1fr 1fr;gap:6px;font-size:14px}.ev button{background:#fff;border:2px solid var(--sm);padding:6px 8px;text-align:start;line-height:1.35}
+.ev .x{opacity:.4;text-decoration:line-through}
+.log{font-size:14px;background:var(--sm);border-radius:10px;padding:8px 10px;min-height:64px}
+.log div{display:flex;justify-content:space-between;gap:8px}
+.rc{background:#fff;border:1px dashed #87918d;padding:8px 12px;display:flex;justify-content:space-between;font-weight:700}
+.chat{display:flex;flex-direction:column;gap:6px;background:#cfe6de;border-radius:12px;padding:10px;height:170px;overflow:auto;font-size:15px}
+.chat p{margin:0;padding:6px 11px;border-radius:12px;background:#fff;align-self:flex-start}.chat .me{align-self:flex-end;background:#ffe25c}
+.pick{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.pick button{background:var(--sm);padding:6px}
+.pick button[aria-pressed=true],.trk button[aria-pressed=true]{background:#17211f;color:#fff}
+.ph{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.ph button{background:#dfe5e1;padding:2px;border:3px solid transparent;position:relative}
+.ph button.sel{border-color:var(--hot)}.ph button.off{opacity:.25}
+.trk{display:grid;grid-template-columns:1fr 1fr;gap:6px}.trk button{background:var(--sm);padding:6px 8px;display:flex;align-items:center;gap:8px;font-weight:700}
+.trk i{flex:1;height:22px;background:repeating-linear-gradient(90deg,currentColor 0 3px,transparent 3px 6px);opacity:.45}
+.pad{display:grid;grid-template-columns:repeat(3,56px);gap:6px;justify-content:center}.pad button{background:var(--sm);font-size:20px;min-height:48px}
+.sub{font-size:14px;margin:0;color:#46534f}
+.seat{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.seat button{background:var(--sm);padding:6px;min-height:88px;font-size:13px;line-height:1.35;display:flex;flex-direction:column;gap:2px;text-align:start;border:3px solid transparent}
+.seat b{font-size:14px}.seat .sel{border-color:var(--hot)}.seat .g{background:#bdeadd}.seat .c{background:#3a2526;color:#ffe3df}
+.dn{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.dn button,.ps button{background:var(--sm);padding:4px}.dn button{min-height:84px}.dn .on{outline:3px solid var(--hot)}.ps{display:grid;grid-template-columns:repeat(6,1fr);gap:4px}
+.hist{display:flex;flex-direction:column;gap:4px;min-height:120px}.hist div{display:grid;grid-template-columns:repeat(4,34px) 1fr;align-items:center;font-size:14px;background:var(--sm);border-radius:8px;padding:2px 8px}.hist svg{height:36px}
+.shf{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;background:#c9966b;padding:8px;border-radius:10px}.shf button{background:#fff3df;padding:2px;min-height:68px;border:3px solid transparent}.shf .sel{border-color:var(--hot)}.shf.cam{background:#26343a}.shf.cam button{background:#a9bcc0}
+.wv{display:grid;grid-template-columns:48px 1fr;gap:6px;align-items:center}.wv button{background:var(--sm);padding:0;font-weight:700}.wv button[aria-pressed=true]{background:#0f7f6a;color:#fff}.wv svg{background:var(--sm);border-radius:8px;cursor:grab}
+.lb{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.lb button{background:#17211f;color:#fff;min-height:64px;padding:4px;font-weight:700}.lb small{display:block;font-size:13px;font-weight:400;min-height:20px}
+@media(max-width:720px){main{grid-template-columns:minmax(0,1fr);gap:16px}#dev{order:1;margin:0 -6px}#txt{order:0}#more{order:2}}
+</style></head><body>
+<header><h1>시즌 2 대표 게임 시험판</h1><nav id="tabs" aria-label="방"></nav><nav id="sub" aria-label="게임"></nav></header>
+<main><div id="dev"><div id="scr"></div></div>
+<section id="txt"><h2 id="name"></h2><p id="story"></p><p id="rule"></p><div class="row" style="max-width:340px"><button id="new">새 판</button></div><p id="rec" style="margin-top:10px"></p></section></main>
+<script id="logic">
+const RNG=s=>()=>{s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+const L={
+ mix(a,r){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a},
+ nb(n){return Array.from({length:n*n},(_,c)=>{const o=[];if(c%n)o.push(c-1);if(c%n<n-1)o.push(c+1);if(c>=n)o.push(c-n);if(c<n*n-n)o.push(c+n);return o})},
+ // 동선: 모든 칸을 한 번씩, 숫자 순서대로. 다른 답이 있으면 그 답만 막는 칸막이를 세워 답을 하나로 만든다
+ other(n,mark,last,wall,orig,cap=150000){const N=L.nb(n).map((a,c)=>a.filter(t=>!wall.has(L.k(c,t)))),T=n*n,seen=new Uint8Array(T),tr=[];let hit=null,node=0;const st=orig[0];
+  const go=(c,next)=>{if(hit||++node>cap)return;tr.push(c);const k=tr.length;if(k===T){if(tr.some((x,i)=>x!==orig[i]))hit=tr.slice();tr.pop();return}
+   let ok=true;for(let x=0;ok&&x<T;x++)if(!seen[x]){let f=0;for(const y of N[x])if(!seen[y]||y===c)f++;if(!f||(f===1&&mark.get(x)!==last))ok=false}
+   if(ok){const q=[N[c].find(y=>!seen[y])];if(q[0]===undefined)ok=false;else{const v=new Set(q);while(q.length)for(const y of N[q.pop()])if(!seen[y]&&!v.has(y)){v.add(y);q.push(y)}if(v.size<T-k)ok=false}}
+   if(ok)for(const y of N[c]){if(seen[y])continue;const m=mark.get(y);if(m&&(m!==next||(m===last&&k<T-1)))continue;seen[y]=1;go(y,m?next+1:next);seen[y]=0}
+   tr.pop()};
+  seen[st]=1;go(st,2);return node>cap&&!hit?'cap':hit},
+ path(seed,n=6){const r=RNG(seed),N=L.nb(n);for(;;){let p=[];for(let y=0;y<n;y++)for(let x=0;x<n;x++)p.push(y*n+(y%2?n-1-x:x));
+  for(let i=0;i<900;i++){if(r()<.5)p.reverse();const e=p[p.length-1],c=N[e].filter(x=>x!==p[p.length-2]);const t=c[Math.floor(r()*c.length)],j=p.indexOf(t);p=p.slice(0,j+1).concat(p.slice(j+1).reverse())}
+  const idx=[0,n*n-1,...[1,2,3,4,5,6].map(i=>Math.round(i*(n*n-1)/7+(r()-.5)*3))].sort((a,b)=>a-b),mark=new Map(idx.map((i,k)=>[p[i],k+1])),wall=new Set(),own=new Set(p.slice(1).map((c,i)=>L.k(p[i],c)));
+  for(let i=0;i<14;i++){const o=L.other(n,mark,idx.length,wall,p);if(!o)return{n,path:p,mark,wall};if(o==='cap')break;const e=L.mix(o.slice(1).map((c,j)=>L.k(o[j],c)).filter(x=>!own.has(x)),r);wall.add(e[0])}}},
+ // 키오스크
+ EV:[['샷 3개 이상이면 5백 원 할인',o=>o[0]>2?5:0],['시럽이 짝수(0도 포함)면 3백 원 할인',o=>o[1]%2?0:3],['개수가 같은 옵션이 있으면(0도 포함) 4백 원 할인',o=>new Set(o).size<3?4:0],['셋 다 넣으면 6백 원 할인',o=>o.every(x=>x)?6:0]],
+ price(h,o){return 40+o[0]*h.p[0]+o[1]*h.p[1]+o[2]*h.p[2]-L.EV[h.e][1](o)},
+ orders:(()=>{const a=[];for(let i=0;i<5;i++)for(let j=0;j<5;j++)for(let k=0;k<5;k++)a.push([i,j,k]);return a})(),
+ kiosk(seed){const r=RNG(seed);for(;;){const h={p:L.mix([3,4,5,6,7,8,9],r).slice(0,3),e:Math.floor(r()*4)},o=L.orders[Math.floor(r()*125)],n=o[0]+o[1]+o[2];
+  if(n<5||n>9||Math.max(...o)<3||!L.EV[h.e][1](o))continue;const T=L.price(h,o);if(L.orders.filter(q=>q[0]+q[1]+q[2]===n&&L.price(h,q)===T).length===1)return{h,o,n,T,tries:4}}},
+ // 단톡방: 특징 넷(모자·안경·마스크·가방), 사진 여덟 장, 셋 중 하나는 늘 거짓말
+ liar(seed){const r=RNG(seed),ph=L.mix([...Array(16).keys()],r).slice(0,8);return{ph,a:Math.floor(r()*8),liar:Math.floor(r()*3),tries:6}},
+ say(g,who,q,a=g.a,l=g.liar){const t=q<4?!!(g.ph[a]>>q&1):(l!==(who+q-3)%3);return who===l?!t:t},
+ // AI 판별기: 여덟 트랙, 기계는 둘이나 셋
+ ai(seed){const r=RNG(seed),k=r()<.4?2:3;return{ai:L.mix([...Array(8).keys()],r).slice(0,k).sort(),tries:5}},
+ // 암전 미로
+ maze(seed,n=6){const r=RNG(seed),N=L.nb(n);for(;;){const open=new Set(),seen=new Set([0]),st=[0];while(st.length){const c=st[st.length-1],o=N[c].filter(x=>!seen.has(x));if(!o.length){st.pop();continue}const t=o[Math.floor(r()*o.length)];open.add(L.k(c,t));seen.add(t);st.push(t)}
+  for(let i=0;i<3;i++){const c=Math.floor(r()*n*n),t=N[c][Math.floor(r()*N[c].length)];open.add(L.k(c,t))}
+  const d={0:0},q=[0];while(q.length){const c=q.shift();for(const t of N[c])if(open.has(L.k(c,t))&&d[t]===undefined){d[t]=d[c]+1;q.push(t)}}if(d[n*n-1]>=12&&d[n*n-1]<=18)return{n,open,len:d[n*n-1],tries:6}}},
+ // 안무 암호: 여섯 동작 중 넷, 겹침 없음
+ dance(seed){return{a:L.mix([0,1,2,3,4,5],RNG(seed)).slice(0,4),tries:6}},
+ score(a,g){let hit=0,near=0;g.forEach((x,i)=>{if(a[i]===x)hit++;else if(a.includes(x))near++});return[hit,near]},
+ // 좌석 메모: 3칸 4줄. 확인한 자리만으로 늘 다음 자리가 정해지게 메모를 고른다
+ bits(m){let c=0;while(m){c+=m&1;m>>=1}return c},
+ crowd(seed){const r=RNG(seed),names=L.mix(['대학생','간호사','택배 기사','작가','요리사','사진가','교사','운동선수','화가','약사','기타리스트','건축가','바리스타','경찰관'],r).slice(0,12);
+  const nb=i=>{const x=i%3,y=Math.floor(i/3),o=[];if(x)o.push(i-1);if(x<2)o.push(i+1);if(y)o.push(i-3);if(y<3)o.push(i+3);return o},ms=a=>a.reduce((m,i)=>m|1<<i,0);
+  for(;;){const K=4+Math.floor(r()*2),ans=ms(L.mix([...Array(12).keys()],r).slice(0,K));let W=[];for(let m=0;m<4096;m++)if(L.bits(m)===K)W.push(m);
+   const memo=Array(12).fill(null),st=Math.floor(r()*12);let known=0;const force=w=>{let a=4095,o=0;for(const m of w){a&=m;o|=m}return a|(4095&~o)};
+   const cnt=(m,t,x)=>({n:L.bits(ans&m),m,t:t+' '+L.bits(ans&m)+'명',f:w=>L.bits(w&m)===L.bits(ans&m)});
+   const cand=i=>{const o=[cnt(ms(nb(i)),'붙은 자리에 회사 사람')];for(let y=0;y<4;y++)o.push(cnt(7<<y*3,`${'첫둘셋넷'[y]}째 줄에 회사 사람`));for(let x=0;x<3;x++)o.push(cnt(ms([x,x+3,x+6,x+9]),`${['왼쪽','가운데','오른쪽'][x]} 세로줄에 회사 사람`));
+    for(let k=0;k<12;k++){const[a,b]=L.mix([...Array(12).keys()].filter(j=>j!==i),r),m=1<<a|1<<b,c=L.bits(ans&m);o.push(c===1?{m,t:`${names[a]}, ${names[b]} 중 한 명만 회사 사람`,f:w=>L.bits(w&m)===1}:{m,t:`${names[a]}, ${names[b]} 같은 편`,f:w=>L.bits(w&m)!==1})}
+    for(let k=0;k<5;k++){const[a,b]=L.mix([0,1,2,3],r),A=7<<a*3,B=7<<b*3;if(L.bits(ans&A)>L.bits(ans&B))o.push({m:A|B,t:`${'첫둘셋넷'[a]}째 줄에 회사 사람이 ${'첫둘셋넷'[b]}째 줄보다 많음`,f:w=>L.bits(w&A)>L.bits(w&B)})}return o};
+   let q=[st],ok=true,used=new Set(),width=[];W=W.filter(w=>(w>>st&1)===(ans>>st&1));
+   while(known!==4095){if(!q.length){ok=false;break}const i=q.splice(Math.floor(r()*q.length),1)[0];known|=1<<i;if(known===4095)break;let best=null,bs=1e9;
+    for(const c of L.mix(cand(i),r)){if(used.has(c.t)||!(c.m&~known))continue;const w=W.filter(c.f),n=L.bits(force(w)&~known);if(!n&&!q.length||w.length===W.length)continue;const s=(n?n:0.5)+(c.t.includes('중 한')||c.t.includes('같은')?0:.3)+r()*.9;if(s<bs){bs=s;best=[c,w]}}
+    if(!best){if(q.length||(known|force(W))===4095){memo[i]={t:'메모 없음',f:()=>true}}else{ok=false;break}}else{memo[i]=best[0];used.add(best[0].t);W=best[1]}
+    const f=force(W)&~known;q=[...Array(12).keys()].filter(j=>f>>j&1);width.push(q.length)}
+   if(ok&&memo.filter(m=>m&&m.t!=='메모 없음').length>=8&&width.slice(0,5).reduce((a,b)=>a+b)<=12){memo.forEach((m,i)=>{if(!m)memo[i]={t:'메모 없음',f:()=>true}});return{K,ans,names,memo,st,miss:3}}}},
+ crowdForce(g,known){let a=4095,o=0;const kn=[...Array(12).keys()].filter(i=>known>>i&1);for(let m=0;m<4096;m++){if(L.bits(m)!==g.K||((m^g.ans)&known)||!kn.every(i=>g.memo[i].f(m)))continue;a&=m;o|=m}return(a|(4095&~o))&~known},
+ // 달라진 방: 홈캠 화면은 좌우가 뒤집혀 있다
+ shelf(seed){const r=RNG(seed),was=L.mix([...Array(12).keys()],r),now=was.slice(),p=L.mix([...Array(12).keys()],r).slice(0,5);p.forEach((c,i)=>now[p[(i+1)%5]]=was[c]);return{was,now,looks:3,tries:2}},
+ // 파형: 다섯 트랙 중 셋을 알맞게 밀어 겹친다
+ mixw(g,on,sh){const o=Array(11).fill(0);on.forEach((v,i)=>{if(v)g.t[i].forEach((h,k)=>o[k+sh[i]]+=h)});return o},
+ wave(seed){const r=RNG(seed);for(;;){const t=Array.from({length:5},()=>Array.from({length:6},()=>Math.floor(r()*5)));if(t.some(a=>!a[0]||!a[5]||a.reduce((x,y)=>x+y)<9))continue;
+   const g={t,on:L.mix([1,1,1,0,0],r),sh:Array.from({length:5},()=>Math.floor(r()*6)),ini:Array.from({length:5},()=>Math.floor(r()*6))};g.target=L.mixw(g,g.on,g.sh);if(L.waveCount(g)===1)return g}},
+ waveCount(g){let n=0;for(let a=0;a<5;a++)for(let b=a+1;b<5;b++)for(let c=b+1;c<5;c++)for(let k=0;k<216;k++){const on=[0,0,0,0,0],sh=[0,0,0,0,0];on[a]=on[b]=on[c]=1;sh[a]=k%6;sh[b]=Math.floor(k/6)%6;sh[c]=Math.floor(k/36);if(L.mixw(g,on,sh).every((v,i)=>v===g.target[i]))n++}return n},
+ // 리프트: 버튼마다 여러 대가 함께 움직인다
+ liftGo(g,h,b){const n=h.map((v,i)=>v+g.w[b][i]);return n.some(v=>v<0||v>4)?null:n},
+ lift(seed){const r=RNG(seed);for(;;){const w=Array.from({length:4},()=>{const o=[0,0,0,0];const[a,b,c]=L.mix([0,1,2,3],r);o[a]=1+Math.floor(r()*2);o[b]=-1;if(r()<.5)o[c]=r()<.5?1:-1;return o});if(new Set(w.map(String)).size<4)continue;
+   const s=[0,0,0,0].map(()=>Math.floor(r()*5)),g={w,s},d=new Map([[s.join(),0]]),q=[s];while(q.length){const h=q.shift(),k=d.get(h.join());for(let b=0;b<4;b++){const n=L.liftGo(g,h,b);if(n&&!d.has(n.join())){d.set(n.join(),k+1);q.push(n)}}}
+   const e=[...d].filter(([h,k])=>k>=6&&k<=8&&h.split(',').every((v,i)=>+v!==s[i]));if(!e.length)continue;const[h,k]=e[Math.floor(r()*e.length)];return{...g,goal:h.split(',').map(Number),best:k,max:k+4,tries:3}}},
+ k:(a,b)=>a<b?a+'-'+b:b+'-'+a};
+</script>
+<script>{
+const $=i=>document.getElementById(i),scr=$('scr'),E=(h)=>{scr.innerHTML=h},Q=s=>[...scr.querySelectorAll(s)];
+const NM=['소이','다온','채이'],FT=['모자','안경','마스크','가방'],OP=['샷','시럽','펄'];
+const W=x=>(x*100).toLocaleString()+'원';
+const G=[
+{t:'동선 잇기',at:'연습실의 스마트 거울',s:'거울이 하린의 마지막 연습을 기록했지만 몇 순간만 남았습니다. 하린이 밟은 길을 되살립니다.',r:'1에서 시작해 숫자 순서대로 지나며 모든 칸을 한 번씩 밟으세요. 검은 칸막이는 넘을 수 없습니다. 손가락으로 끌면 됩니다. 되돌아가면 지워집니다. 막히면 발자국을 세 번까지 볼 수 있습니다.',run:zip},
+{t:'키오스크',at:'카페의 주문 키오스크',s:'하린이 사흘 전에 주문한 음료를 똑같이 만들면 사장님이 우리 편으로 믿어 줍니다. 옵션 가격은 화면에 나오지 않습니다.',r:'아메리카노 4,000원에 옵션을 넣고 합계를 네 번까지 볼 수 있습니다. 네 할인 중 오늘 적용된 것은 하나뿐입니다. 영수증과 똑같은 주문을 한 번에 결제하세요.',run:kiosk},
+{t:'거짓말 단톡방',at:'막내의 휴대폰',s:'어젯밤 변장하고 숙소에 온 하린을 멤버들이 봤습니다. 그런데 셋 중 한 명은 묻는 말마다 거짓말합니다.',r:'질문은 여섯 번입니다. 거짓말쟁이를 가려내고, 인터폰 사진 여덟 장에서 하린을 고르세요.',run:liar},
+{t:'AI 판별기',at:'녹음실 컴퓨터',s:'타이틀곡 여덟 트랙에 기계 목소리가 숨어 있습니다. 회사 몰래 쓰는 체험판이라 다섯 번만 검사할 수 있습니다.',r:'한 번에 네 트랙까지 골라 검사하면 그중 기계가 몇 개인지만 나옵니다. 기계는 모두 둘이거나 셋입니다. 전부 찾아 표시하세요.',run:ai},
+{t:'암전 미로',at:'불 꺼진 무대 밑',s:'공연 직전 불이 꺼졌습니다. 장비에 부딪히지 않고 마이크 보관함까지 가야 합니다.',r:'시작할 때 조명이 한 번 번쩍입니다. 길을 외우고, 노란 불빛을 손가락으로 끌어 오른쪽 아래까지 가세요. 부딪히면 그 벽만 잠깐 보이고 처음으로 돌아갑니다. 여섯 번 부딪히면 들킵니다.',run:maze},
+{t:'안무 암호',at:'연습실의 스마트 거울',s:'하린이 마지막 연습 영상을 잠가 뒀습니다. 비밀번호는 숫자가 아니라 하린만 아는 네 박자 안무입니다.',r:'동작 넷을 박자에 넣고 거울 앞에서 춰 보세요. 거울은 박자까지 맞은 동작과, 안무에 있지만 박자가 틀린 동작의 수만 알려 줍니다. 같은 동작은 두 번 나오지 않습니다. 기회는 여섯 번입니다.',run:dance},
+{t:'수상한 손님',at:'카페의 좌석 앱',s:'손님 틈에 하린을 찾는 회사 사람들이 앉아 있습니다. 가게를 봐 주던 윤서가 자리마다 메모를 남겼습니다.',r:'자리를 고르고 손님인지 회사 사람인지 표시하세요. 맞히면 그 자리의 메모가 열립니다. 찍지 않아도 늘 알 수 있는 자리가 있습니다. 세 번 틀리면 눈치챕니다.',run:crowd},
+{t:'달라진 방',at:'숙소의 홈캠',s:'하린이 다녀간 뒤 멤버들이 선반을 급히 치웠습니다. 어제 홈캠 사진과 비교하면 하린이 만진 물건을 알 수 있습니다.',r:'홈캠 사진은 세 번, 한 번에 4초만 볼 수 있습니다. 홈캠은 좌우가 뒤집혀 찍힙니다. 물건 둘을 차례로 눌러 자리를 바꾸고, 어제 모습 그대로 되돌리세요.',run:shelf},
+{t:'파형 겹치기',at:'녹음실의 편집 화면',s:'하린이 버린 녹음은 지워졌지만 전체 파형 그림은 남았습니다. 남은 트랙을 겹쳐 되살립니다.',r:'다섯 트랙 가운데 셋을 켜고, 좌우로 끌어 시작점을 맞추세요. 겹친 높이가 위의 검은 선과 똑같아지면 됩니다.',run:wave},
+{t:'꼬인 리프트',at:'무대 밑 리프트 제어판',s:'급하게 고친 제어판이라 버튼 하나에 리프트 여러 대가 함께 움직입니다. 공연 위치에 맞춰야 하린이 올라갑니다.',r:'버튼을 눌러 보며 무엇이 움직이는지 알아내고, 네 대를 모두 빨간 선에 맞추세요. 누르는 횟수가 정해져 있고, 다 쓰면 처음 높이로 돌아갑니다. 기회는 세 번입니다.',run:lift}];
+const RM=[['연습실',[5,0]],['카페',[1,6]],['숙소',[2,7]],['녹음실',[3,8]],['무대 밑',[4,9]]];
+let cur=0,seed=0,tm=[],done=false;const win=Array(10).fill(0),play=Array(10).fill(0);
+const later=(f,ms)=>tm.push(setTimeout(f,ms));
+const say=(m,c='')=>{const e=$('msg');if(e){e.textContent=m;e.className=c}};
+const end=(ok,m)=>{if(done)return;done=true;play[cur]++;if(ok)win[cur]++;say(m,ok?'ok':'bad');rec()};
+const rec=()=>$('rec').textContent=play[cur]?`${play[cur]}판 가운데 ${win[cur]}판 풀었습니다.`:'';
+function start(i,s){tm.forEach(clearTimeout);tm=[];cur=i;seed=s??Math.floor(Math.random()*1e9);done=false;const g=G[i];const rm=RM.find(x=>x[1].includes(i));$('tabs').innerHTML=RM.map(x=>`<button aria-pressed="${x===rm}" data-i="${x[1][0]}">${x[0]}</button>`).join('');$('sub').innerHTML=rm[1].map(k=>`<button aria-pressed="${k===i}" data-i="${k}">${G[k].t}</button>`).join('');
+ $('name').textContent=g.at;$('story').textContent=g.s;$('rule').textContent=g.r;rec();g.run(seed);window.__g={cur,seed,done:()=>done}}
+$('tabs').onclick=$('sub').onclick=e=>{const b=e.target.closest('button');if(b)start(+b.dataset.i)};$('new').onclick=()=>start(cur);
+
+function zip(sd){const g=L.path(sd),n=g.n,N=L.nb(n).map((a,c)=>a.filter(t=>!g.wall.has(L.k(c,t)))),st=g.path[0];let p=[st];
+ E(`<div class="bar"><span>동선 복원</span><span id="cnt"></span></div><svg id="z" viewBox="0 0 ${n*60} ${n*60}"></svg><div id="msg" role="status"></div><div class="row"><button class="lite" id="un">한 칸 뒤로</button><button class="lite" id="cl">처음부터</button></div><button class="lite" id="ft"></button>`);let foot=[],fl=3;
+ const xy=c=>[c%n*60+30,Math.floor(c/n)*60+30];
+ const draw=()=>{$('cnt').textContent=`${p.length} / ${n*n}칸`;$('ft').textContent=`하린의 발자국 보기 (${fl}번 남음)`;$('z').innerHTML=Array.from({length:n*n},(_,c)=>`<rect x="${c%n*60+2}" y="${Math.floor(c/n)*60+2}" width="56" height="56" rx="8" fill="${p.includes(c)?'#bdeadd':'#e9ece6'}"/>`).join('')+foot.filter(c=>!p.includes(c)&&!g.mark.has(c)).map(c=>{const[x,y]=xy(c),i=g.path.indexOf(c),q=xy(g.path[i-1]),a=Math.atan2(y-q[1],x-q[0])*180/Math.PI;return`<g transform="translate(${x} ${y}) rotate(${a})" fill="#ff5a4e"><ellipse cx="-5" cy="-8" rx="10" ry="5"/><circle cx="-17" cy="-8" r="3.5"/><ellipse cx="11" cy="8" rx="10" ry="5"/><circle cx="-1" cy="8" r="3.5"/></g>`}).join('')+`<polyline points="${p.map(c=>xy(c).join()).join(' ')}" fill="none" stroke="#12977d" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/>`+`<path d="${[...g.wall].map(w=>{const[a,b]=w.split('-').map(Number),x=a%n*60,y=Math.floor(a/n)*60;return b===a+1?`M${x+60} ${y+4}v52`:`M${x+4} ${y+60}h52`}).join('')}" stroke="#17211f" stroke-width="7" stroke-linecap="round"/>`+[...g.mark].map(([c,k])=>`<circle cx="${xy(c)[0]}" cy="${xy(c)[1]}" r="19" fill="#17211f"/><text x="${xy(c)[0]}" y="${xy(c)[1]+7}" text-anchor="middle" font-size="20" font-weight="700" fill="#fff">${k}</text>`).join('')};
+ const step=c=>{if(done)return;const i=p.indexOf(c);if(i>=0){if(i<p.length-1){p=p.slice(0,i+1);say('');draw()}return}if(!N[p[p.length-1]].includes(c))return;const m=g.mark.get(c),nx=p.filter(x=>g.mark.has(x)).length+1;if(m&&m!==nx){say(`${nx}번을 먼저 지나야 합니다.`,'bad');return}p.push(c);say('');draw();
+  if(p.length===n*n)end(true,'하린의 동선이 이어졌습니다.');else if(m===g.mark.size)say('마지막 숫자에 왔지만 빈 칸이 남았습니다.','bad')};
+ const at=e=>{const b=$('z').getBoundingClientRect(),x=Math.floor((e.clientX-b.left)/b.width*n),y=Math.floor((e.clientY-b.top)/b.height*n);if(x>=0&&y>=0&&x<n&&y<n)step(y*n+x)};let dn=false;$('ft').onclick=()=>{if(done)return;if(!fl)return say('발자국은 더 없습니다.','bad');fl--;let i=0;while(i<p.length&&p[i]===g.path[i])i++;const cut=i<p.length;p=p.slice(0,i);foot=g.path.slice(i,i+6);say(cut?'틀린 곳부터 지웠습니다. 발자국을 따라가 보세요.':'다음 발자국이 보입니다.');draw()};
+ $('z').onpointerdown=e=>{dn=true;$('z').setPointerCapture(e.pointerId);at(e)};$('z').onpointermove=e=>{if(dn)at(e)};$('z').onpointerup=$('z').onpointercancel=()=>dn=false;
+ $('un').onclick=()=>{if(!done&&p.length>1){p.pop();draw()}};$('cl').onclick=()=>{if(!done){p=[st];say('');draw()}};draw()}
+
+function kiosk(sd){const g=L.kiosk(sd),o=[0,0,0],log=[];let left=g.tries;const off=new Set();
+ E(`<div class="bar"><span>아메리카노 4,000원</span><span id="cnt"></span></div><div class="rc"><span>하린 영수증: 옵션 ${g.n}개</span><span>${W(g.T)}</span></div><div>${OP.map((x,i)=>`<div class="step"><b>${x}</b><button data-i="${i}" data-d="-1" aria-label="${x} 빼기">−</button><b id="o${i}">0</b><button data-i="${i}" data-d="1" aria-label="${x} 넣기">+</button></div>`).join('')}</div><div class="row"><button class="lite" id="see">합계 보기</button><button class="go" id="buy">결제</button></div><div class="log" id="log"></div><p class="sub">할인을 누르면 지워 둘 수 있습니다.</p><div class="ev">${L.EV.map((e,i)=>`<button data-e="${i}">${e[0]}</button>`).join('')}</div><div id="msg" role="status"></div>`);
+ const draw=()=>{$('cnt').textContent=`합계 보기 ${left}번 남음`;o.forEach((v,i)=>$('o'+i).textContent=v);$('log').innerHTML=`<div><span>샷 0 · 시럽 1 · 펄 0 같은 기록이 여기 쌓입니다</span></div>`.repeat(!log.length)+log.map(([q,t])=>`<div><span>${OP.map((x,i)=>x+' '+q[i]).join(' · ')}</span><b>${W(t)}</b></div>`).join('')};
+ Q('.step button').forEach(b=>b.onclick=()=>{if(done)return;const i=+b.dataset.i;o[i]=Math.max(0,Math.min(4,o[i]+ +b.dataset.d));draw()});
+ Q('.ev button').forEach(b=>b.onclick=()=>b.classList.toggle('x'));
+ $('see').onclick=()=>{if(done)return;if(!left)return say('더 볼 수 없습니다. 이제 결제하세요.','bad');left--;log.push([o.slice(),L.price(g.h,o)]);say('');draw()};
+ const ans=()=>`${OP.map((x,i)=>x+' '+g.o[i]).join(', ')}. 가격은 샷 ${W(g.h.p[0])}, 시럽 ${W(g.h.p[1])}, 펄 ${W(g.h.p[2])}, 할인은 "${L.EV[g.h.e][0]}"였습니다.`;
+ $('buy').onclick=()=>{if(done)return;o.join()===g.o.join()?end(true,'하린이가 늘 시키던 그대로네. 유리장 열어 줄게.'):end(false,'하린의 주문이 아닙니다. 답은 '+ans())};draw()}
+
+const face=m=>`<svg viewBox="0 0 60 66" aria-hidden="true"><rect width="60" height="66" rx="6" fill="#aebdb7"/><path d="M8 66q2-19 22-19t22 19z" fill="#3d5a54"/>${m&8?'<path d="M17 66 24 48M38 47l7 19" stroke="#ffcf33" stroke-width="5"/><rect x="38" y="54" width="17" height="12" rx="3" fill="#ffcf33"/>':''}<path d="M16 24q0-15 14-15t14 15v20H16z" fill="#2b2320"/><ellipse cx="30" cy="30" rx="11" ry="14" fill="#f3cba9"/>${m&1?'<path d="M16 21q0-15 14-15t14 15z" fill="#ff5a4e"/><rect x="13" y="19" width="34" height="5" rx="2.5" fill="#c93c32"/>':''}${m&2?'<g fill="#fff8" stroke="#111" stroke-width="2"><circle cx="25" cy="30" r="4.5"/><circle cx="35" cy="30" r="4.5"/></g>':'<g fill="#222"><circle cx="25" cy="30" r="1.6"/><circle cx="35" cy="30" r="1.6"/></g>'}${m&4?'<path d="M19 34h22v5q-2 7-11 7t-11-7z" fill="#fff"/>':'<path d="M27 38q3 2 6 0" stroke="#a2504a" stroke-width="2" fill="none"/>'}</svg>`;
+function liar(sd){const g=L.liar(sd);let left=g.tries,who=0,sel=-1,sus=-1;
+ E(`<div class="bar"><span>리얼리 단톡방</span><span id="cnt"></span></div><div class="chat" id="ch" role="log"><p>막내님 무슨 일이에요?</p></div><div class="pick" id="wh">${NM.map((x,i)=>`<button data-w="${i}">${x}에게</button>`).join('')}</div><div class="pick" id="qs"></div><p class="sub">사진은 누르면 고르고, 다시 누르면 지웁니다.</p><div class="ph">${g.ph.map((m,i)=>`<button data-p="${i}" aria-label="사진 ${i+1}: ${FT.filter((_,k)=>m>>k&1).join(', ')||'맨얼굴'}">${face(m)}</button>`).join('')}</div><p class="sub">거짓말쟁이는</p><div class="pick" id="su">${NM.map((x,i)=>`<button data-s="${i}">${x}</button>`).join('')}</div><button class="go" id="ok">이 사람이 하린</button><div id="msg" role="status"></div>`);
+ const ask=q=>q<4?FT[q]+(q===3?' 멨어?':' 썼어?'):NM[(who+q-3)%3]+' 말 믿어도 돼?';
+ const draw=()=>{$('cnt').textContent=`질문 ${left}번 남음`;Q('#wh button').forEach((b,i)=>b.setAttribute('aria-pressed',i===who));Q('#su button').forEach((b,i)=>b.setAttribute('aria-pressed',i===sus));$('qs').innerHTML=[0,1,2,3,4,5].map(q=>`<button data-q="${q}">${ask(q)}</button>`).join('')};
+ $('wh').onclick=e=>{const b=e.target.closest('button');if(b){who=+b.dataset.w;draw()}};$('su').onclick=e=>{const b=e.target.closest('button');if(b&&!done){sus=+b.dataset.s;draw()}};
+ $('qs').onclick=e=>{const b=e.target.closest('button');if(!b||done)return;if(!left)return say('다들 답장이 없습니다. 이제 고르세요.','bad');left--;const q=+b.dataset.q,a=L.say(g,who,q);$('ch').insertAdjacentHTML('beforeend',`<p class="me">${NM[who]}, ${ask(q)}</p><p><b>${NM[who]}</b> ${a?'네':'아니요'}</p>`);$('ch').scrollTop=1e5;draw()};
+ Q('.ph button').forEach((b,i)=>b.onclick=()=>{if(done)return;if(sel===i){b.classList.remove('sel');b.classList.add('off');sel=-1}else if(b.classList.contains('off'))b.classList.remove('off');else{Q('.ph .sel').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');sel=i}});
+ $('ok').onclick=()=>{if(done)return;if(sel<0||sus<0)return say('사진과 거짓말쟁이를 모두 고르세요.','bad');if(sel===g.a&&sus===g.liar)return end(true,`${NM[g.liar]}: 언니 왔었어요. 회사엔 말하지 마세요.`);Q('.ph button').forEach((b,i)=>{b.classList.toggle('sel',i===g.a);b.classList.toggle('off',i!==g.a)});end(false,`거짓말쟁이는 ${NM[g.liar]}, 하린은 표시된 사진이었습니다.`)};draw()}
+
+function ai(sd){const g=L.ai(sd);let left=g.tries,s=new Set(),mode=0,m=new Set();const log=[];
+ E(`<div class="bar"><span>AI 목소리 판별기 체험판</span><span id="cnt"></span></div><div class="pick" id="md" style="grid-template-columns:1fr 1fr"><button>검사할 트랙</button><button>기계로 표시</button></div><div class="trk">${[...Array(8).keys()].map(i=>`<button data-t="${i}">${i+1}<i></i></button>`).join('')}</div><button class="go" id="run"></button><div class="log" id="log" style="min-height:120px"></div><div id="msg" role="status"></div>`);
+ const draw=()=>{$('cnt').textContent=`${left}번 남음`;Q('#md button').forEach((b,i)=>b.setAttribute('aria-pressed',i===mode));Q('.trk button').forEach((b,i)=>{b.setAttribute('aria-pressed',(mode?m:s).has(i));b.style.color=mode&&m.has(i)?'#ff8a80':''});$('run').textContent=mode?'이 트랙이 기계다':'검사하기';
+  $('log').innerHTML=log.length?log.map(([a,c])=>`<div><span>트랙 ${a.map(x=>x+1).join(', ')}</span><b>기계 ${c}개</b></div>`).join(''):'<div>검사 기록이 여기 쌓입니다</div>'};
+ Q('#md button').forEach((b,i)=>b.onclick=()=>{if(!done){mode=i;say('');draw()}});
+ Q('.trk button').forEach((b,i)=>b.onclick=()=>{if(done)return;const x=mode?m:s;if(x.has(i))x.delete(i);else if(x.size>=(mode?3:4))return say(mode?'기계는 많아야 셋입니다.':'한 번에 네 트랙까지입니다.','bad');else x.add(i);say('');draw()});
+ $('run').onclick=()=>{if(done)return;if(!mode){if(!s.size)return say('트랙을 골라 주세요.','bad');if(!left)return say('체험판이 끝났습니다. 기계로 표시하세요.','bad');left--;const a=[...s].sort();log.push([a,a.filter(x=>g.ai.includes(x)).length]);s=new Set();draw();return}
+  if(m.size<2)return say('기계는 적어도 둘입니다.','bad');[...m].sort().join()===g.ai.join()?end(true,'기계 목소리를 모두 찾았습니다. 밀려난 진짜 녹음이 보입니다.'):end(false,`기계는 트랙 ${g.ai.map(x=>x+1).join(', ')}였습니다.`)};draw()}
+
+function maze(sd){const g=L.maze(sd),n=g.n,N=L.nb(n);let c=0,left=g.tries,busy=true,trail=[0];const hit=new Set();
+ E(`<div class="bar"><span>무대 밑</span><span id="cnt"></span></div><svg id="z" viewBox="-4 -4 ${n*56+8} ${n*56+8}" style="background:#0d1517;border-radius:12px"></svg><div id="msg" role="status"></div>`);
+ const wall=(a,b)=>{const x=a%n,y=Math.floor(a/n);return b===a+1?`M${(x+1)*56} ${y*56}v56`:`M${x*56} ${(y+1)*56}h56`};
+ const all=()=>{let s='';for(let a=0;a<n*n;a++)for(const b of N[a])if(b>a&&!g.open.has(L.k(a,b)))s+=wall(a,b);return s};
+ const draw=(w='',lit=false)=>{$('cnt').textContent=`소리 ${g.tries-left} / ${g.tries}`;const p=x=>[x%n*56+28,Math.floor(x/n)*56+28];$('z').innerHTML=(lit?`<rect x="-4" y="-4" width="100%" height="100%" fill="#f6eec4"/>`:'')+Array.from({length:n*n},(_,i)=>`<circle cx="${p(i)[0]}" cy="${p(i)[1]}" r="2.5" fill="#5b6d6d"/>`).join('')+`<path d="M0 0h${n*56}v${n*56}H0z${w}" fill="none" stroke="${lit?'#17211f':'#ff5a4e'}" stroke-width="6" stroke-linecap="round"/><rect x="${p(n*n-1)[0]-15}" y="${p(n*n-1)[1]-19}" width="30" height="38" rx="4" fill="#1fae93"/><path d="M${p(n*n-1)[0]} ${p(n*n-1)[1]-8}v5" stroke="#fff" stroke-width="10" stroke-linecap="round"/><path d="M${p(n*n-1)[0]} ${p(n*n-1)[1]+2}v11" stroke="#fff" stroke-width="4" stroke-linecap="round"/>`+trail.map(i=>`<circle cx="${p(i)[0]}" cy="${p(i)[1]}" r="6" fill="#ffe25c55"/>`).join('')+`<circle cx="${p(c)[0]}" cy="${p(c)[1]}" r="14" fill="#ffe25c"/>`};
+ const mv=t=>{if(busy||done||!N[c].includes(t))return;if(g.open.has(L.k(c,t))){c=t;trail.push(t);draw();if(c===n*n-1){draw(all(),true);end(true,`들키지 않고 보관함에 왔습니다. 부딪힌 횟수는 ${g.tries-left}번입니다.`)}return}
+  left--;const w=wall(Math.min(c,t),Math.max(c,t));busy=true;draw(w);if(!left){draw(all(),true);return end(false,'소리가 너무 컸습니다. 무대감독에게 들켰습니다.')}say('쿵! 처음 자리로 돌아갑니다.','bad');later(()=>{c=0;trail=[0];busy=false;say('');draw()},1100)};
+ const dir=d=>mv(d==='u'?c-n:d==='d'?c+n:d==='l'?(c%n?c-1:-1):(c%n<n-1?c+1:-1));let dn=false;const at=e=>{const b=$('z').getBoundingClientRect(),f=v=>Math.max(0,Math.min(n-1,Math.floor(v)));return[f(((e.clientX-b.left)/b.width*(n*56+8)-4)/56),f(((e.clientY-b.top)/b.height*(n*56+8)-4)/56)]};
+ const pull=e=>{for(let i=0;dn&&!busy&&!done&&i<12;i++){const[x,y]=at(e),dx=x-c%n,dy=y-Math.floor(c/n);if(!dx&&!dy)return;const o=c;dir(Math.abs(dx)>Math.abs(dy)?(dx>0?'r':'l'):(dy>0?'d':'u'));if(c===o){dn=false;return}}};
+ $('z').onpointerdown=e=>{const[x,y]=at(e);if(busy||done)return;if(Math.abs(x-c%n)+Math.abs(y-Math.floor(c/n))>1)return say('노란 불빛을 잡고 끌어 주세요.');dn=true;$('z').setPointerCapture(e.pointerId);say('')};$('z').onpointermove=e=>{if(dn)pull(e)};$('z').onpointerup=$('z').onpointercancel=()=>dn=false;
+ onkeydown=e=>{const d={ArrowUp:'u',ArrowDown:'d',ArrowLeft:'l',ArrowRight:'r'}[e.key];if(d&&cur===4){e.preventDefault();dir(d)}};
+ draw();say('곧 조명이 번쩍입니다. 길을 외우세요.');later(()=>{draw(all(),true);later(()=>{busy=false;say('불빛을 끌어 움직이세요.');draw()},2200)},900)}
+const POSE=[['만세','M30 30 14 10M30 30 46 10M30 46 20 62M30 46 40 62'],['날개','M30 30 8 30M30 30 52 30M30 46 22 62M30 46 38 62'],['찌르기','M30 30 50 12M30 30 18 40 24 46M30 46 16 60M30 46 44 62'],['하트','M30 30 14 18 28 5M30 30 46 18 32 5M30 46 25 62M30 46 35 62'],['앉기','M30 38 14 46M30 38 46 46M30 52 14 54 16 64M30 52 46 54 44 64'],['발차기','M30 30 12 34M30 30 44 22M30 46 26 62M30 46 54 40']];
+const pose=(i,c='#17211f')=>{const d=i===4?8:0;return`<svg viewBox="0 0 60 68" aria-hidden="true"><path d="${POSE[i][1]}M30 ${28+d}V${46+(d?6:0)}" fill="none" stroke="${c}" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="30" cy="${18+d}" r="8" fill="${c}"/></svg>`};
+function dance(sd){const g=L.dance(sd);let q=[null,null,null,null],cur4=0,busy=false,left=g.tries;const log=[];
+ E(`<div class="bar"><span>안무로 잠금 풀기</span><span id="cnt"></span></div><div class="dn" id="bt"></div><div class="ps">${POSE.map((p,i)=>`<button data-p="${i}" aria-label="${p[0]}">${pose(i)}</button>`).join('')}</div><button class="go" id="go">거울 앞에서 추기</button><div id="msg" role="status"></div><div class="hist" id="hi"></div>`);
+ const draw=(lit=-1)=>{$('cnt').textContent=`${left}번 남음`;$('bt').innerHTML=q.map((x,i)=>`<button data-b="${i}" class="${(lit<0?i===cur4&&!done:i===lit)?'on':''}" aria-label="${i+1}박자">${x===null?i+1+'박':pose(x,lit===i?'#d23b30':undefined)}</button>`).join('');$('hi').innerHTML=log.map(([a,h,n])=>`<div>${a.map(x=>pose(x)).join('')}<span style="text-align:end">박자까지 <b>${h}</b> · 동작만 <b>${n}</b></span></div>`).join('')};
+ $('bt').onclick=e=>{const b=e.target.closest('button');if(b&&!busy&&!done){cur4=+b.dataset.b;q[cur4]=null;draw()}};
+ Q('.ps button').forEach((b,i)=>b.onclick=()=>{if(busy||done)return;const j=q.indexOf(i);if(j>=0)q[j]=null;q[cur4]=i;const k=q.indexOf(null);cur4=k<0?cur4:k;say('');draw()});
+ $('go').onclick=()=>{if(busy||done)return;if(q.includes(null))return say('네 박자를 모두 채워 주세요.','bad');busy=true;say('');[0,1,2,3].forEach(i=>later(()=>draw(i),i*330));later(()=>{busy=false;left--;const[h,n]=L.score(g.a,q);log.unshift([q.slice(),h,n]);if(h===4){draw(9);return end(true,'잠금이 풀렸습니다. 하린의 마지막 연습 영상이 열립니다.')}if(!left){q=g.a.slice();draw(9);return end(false,'거울이 잠겼습니다. 위에 보이는 것이 하린의 안무였습니다.')}say(`박자까지 맞은 동작 ${h}개, 박자만 틀린 동작 ${n}개`);draw()},1400)};draw()}
+
+function crowd(sd){const g=L.crowd(sd);let known=1<<g.st,sel=-1,miss=0;
+ E(`<div class="bar"><span>회사 사람은 모두 ${g.K}명</span><span id="cnt"></span></div><div class="seat" id="se"></div><div class="row"><button class="lite" id="gu">손님이다</button><button class="go" id="co" style="background:#8f2f28">회사 사람이다</button></div><div id="msg" role="status"></div>`);
+ const draw=()=>{$('cnt').textContent=`실수 ${miss} / ${g.miss}`;$('se').innerHTML=g.names.map((x,i)=>{const k=known>>i&1,c=g.ans>>i&1;return`<button data-s="${i}" class="${k?(c?'c':'g'):''} ${sel===i?'sel':''}"><b>${x}</b>${k?`<span>${g.memo[i].t}</span>`:''}</button>`}).join('')};
+ $('se').onclick=e=>{const b=e.target.closest('button');if(!b||done||known>>+b.dataset.s&1)return;sel=+b.dataset.s;say('');draw()};
+ const pick=v=>{if(done)return;if(sel<0)return say('자리를 먼저 고르세요.','bad');if((g.ans>>sel&1)!==v){miss++;if(miss>=g.miss){known=4095;sel=-1;draw();return end(false,'회사 사람들이 눈치챘습니다. 모든 자리를 보여 드립니다.')}say('아닙니다. 메모를 다시 보세요.','bad');draw();return}
+  if(!(L.crowdForce(g,known)>>sel&1)){say('아직 이 자리는 알 수 없습니다. 메모로 확실해지는 자리를 찾으세요.','bad');return}
+  known|=1<<sel;sel=-1;say('맞습니다. 메모가 열렸습니다.','ok');draw();if(known===4095)end(true,'회사 사람을 모두 가려냈습니다. 쪽지를 두고 간 자리도 보입니다.')};
+ $('gu').onclick=()=>pick(0);$('co').onclick=()=>pick(1);draw()}
+
+const TH=['<path d="M16 20h24v18q0 8-8 8h-8q-8 0-8-8z" fill="#e2574c"/><path d="M40 25h5q4 0 4 5t-9 7" fill="none" stroke="#e2574c" stroke-width="4"/>','<path d="M20 34h20l-3 14H23z" fill="#b5653a"/><path d="M30 34Q14 28 16 12q14 4 14 22Q30 14 46 14q0 16-16 20" fill="#3c9a5f"/>','<path d="M14 12h9v36h-9z" fill="#2f6fb0"/><path d="M24 16h9v32h-9z" fill="#e0a21f"/><path d="m35 17 8-2 6 32-8 2z" fill="#a4443c"/>','<circle cx="30" cy="30" r="18" fill="#fff" stroke="#33433f" stroke-width="5"/><path d="M30 19v11l8 5" fill="none" stroke="#33433f" stroke-width="4"/>','<circle cx="19" cy="15" r="7" fill="#9a6a43"/><circle cx="41" cy="15" r="7" fill="#9a6a43"/><circle cx="30" cy="25" r="15" fill="#b5814f"/><circle cx="25" cy="23" r="2"/><circle cx="35" cy="23" r="2"/><ellipse cx="30" cy="31" rx="5" ry="4" fill="#f0d6b3"/>','<path d="M12 12h36v36H12z" fill="#7b5a38"/><path d="M17 17h26v26H17z" fill="#cfe7ef"/><path d="m17 43 10-14 7 8 4-5 5 11z" fill="#4c8d63"/>','<path d="M14 24h32l3 24H11z" fill="#d9a514"/><path d="M22 26v-5q0-9 8-9t8 9v5" fill="none" stroke="#7a5c08" stroke-width="4"/>','<path d="M16 36q0-20 14-20t14 20z" fill="#4577c4"/><path d="M42 34q12 0 12 6H16v-5z" fill="#2f569a"/>','<rect x="17" y="10" width="26" height="40" rx="4" fill="#33433f"/><circle cx="30" cy="35" r="9" fill="#93a5a0"/><circle cx="30" cy="19" r="5" fill="#93a5a0"/>','<path d="M25 10h10v8q8 4 8 12v18H17V30q0-8 8-12z" fill="#59a9a0"/><path d="M17 32h26v9H17z" fill="#fff"/>','<path d="M20 12h20l6 20H14z" fill="#f0b9a6"/><path d="M28 32h4v13h-4z" fill="#6f5a50"/><path d="M20 45h20v5H20z" fill="#6f5a50"/>','<path d="M12 26q0-12 18-12t18 12v14H12z" fill="#f5f0e6" stroke="#4a4a4a" stroke-width="3"/><circle cx="30" cy="29" r="8" fill="#4a4a4a"/><circle cx="30" cy="29" r="4" fill="#9fc6d8"/>'],TN=['컵','화분','책','시계','곰 인형','액자','가방','모자','스피커','병','스탠드','카메라'];
+const th=i=>`<svg viewBox="0 0 60 60" aria-hidden="true">${TH[i]}</svg>`;
+function shelf(sd){const g=L.shelf(sd),now=g.now.slice();let look=g.looks,tr=g.tries,sel=-1,cam=false;
+ E(`<div class="bar"><span id="ti"></span><span id="cnt"></span></div><div id="sh"></div><button class="lite" id="lk">어제 홈캠 사진 보기</button><button class="go" id="ok">어제 모습이 맞다</button><div id="msg" role="status"></div>`);
+ const flip=a=>a.map((_,i)=>a[Math.floor(i/4)*4+3-i%4]);
+ const draw=()=>{$('ti').textContent=cam?'어제 홈캠 (좌우 뒤집힘)':'지금 선반';$('cnt').textContent=`사진 ${look}번 남음`;$('sh').className='shf'+(cam?' cam':'');$('sh').innerHTML=(cam?flip(g.was):now).map((x,i)=>`<button data-c="${i}" class="${!cam&&sel===i?'sel':''}" aria-label="${TN[x]}">${th(x)}</button>`).join('')};
+ $('sh').onclick=e=>{const b=e.target.closest('button');if(!b||cam||done)return;const i=+b.dataset.c;if(sel<0)sel=i;else{[now[sel],now[i]]=[now[i],now[sel]];sel=-1}say('');draw()};
+ $('lk').onclick=()=>{if(cam||done)return;if(!look)return say('사진은 더 볼 수 없습니다.','bad');look--;cam=true;sel=-1;say('');draw();later(()=>{cam=false;draw()},4000)};
+ $('ok').onclick=()=>{if(cam||done)return;const bad=now.filter((x,i)=>x!==g.was[i]).length;if(!bad)return end(true,'어제와 똑같습니다. 하린이 옮긴 물건이 무엇인지 알았습니다.');tr--;if(!tr){now.splice(0,12,...g.was);draw();return end(false,'멤버들이 돌아왔습니다. 위가 어제 모습입니다.')}say(`아직 ${bad}개가 어제와 다릅니다. 한 번 더 확인할 수 있습니다.`,'bad')};draw()}
+
+function wave(sd){const g=L.wave(sd),on=[0,0,0,0,0],sh=g.ini.slice(),U=28;
+ E(`<div class="bar"><span>버린 녹음 되살리기</span><span id="cnt"></span></div><svg id="mx" viewBox="0 0 ${11*U} 150" style="background:#eef3ef;border-radius:10px;touch-action:auto"></svg>${g.t.map((_,i)=>`<div class="wv"><button data-o="${i}" aria-label="${i+1}번 트랙 켜기">${i+1}</button><svg id="w${i}" data-w="${i}" viewBox="0 0 ${11*U} 46"></svg></div>`).join('')}<div id="msg" role="status"></div>`);
+ const top=Math.max(12,...g.target),y=v=>146-v*138/top;
+ const draw=()=>{const m=L.mixw(g,on,sh);$('cnt').textContent=`${on.filter(x=>x).length} / 3 트랙`;$('mx').innerHTML=m.map((v,i)=>`<rect x="${i*U+2}" y="${y(Math.min(v,top))}" width="${U-4}" height="${146-y(Math.min(v,top))}" fill="${v===g.target[i]?'#1fae93':v>g.target[i]?'#ff8a80':'#a9d9cd'}"/>`).join('')+`<path d="${g.target.map((v,i)=>`${i?'L':'M'}${i*U} ${y(v)}H${(i+1)*U}`).join('')}" fill="none" stroke="#17211f" stroke-width="4"/>`;
+  g.t.forEach((t,i)=>{$('w'+i).innerHTML=t.map((v,k)=>`<rect x="${(k+sh[i])*U+2}" y="${42-v*9}" width="${U-4}" height="${v*9+1}" fill="${on[i]?'#0f7f6a':'#7d8b86'}"/>`).join('')});Q('.wv button').forEach((b,i)=>b.setAttribute('aria-pressed',!!on[i]));
+  if(!done&&m.every((v,i)=>v===g.target[i]))end(true,'똑같습니다. 하린이 버린 허밍이 되살아났습니다.')};
+ Q('.wv button').forEach((b,i)=>b.onclick=()=>{if(done)return;if(!on[i]&&on.filter(x=>x).length===3)return say('세 트랙까지 켤 수 있습니다. 하나를 끄세요.','bad');on[i]=1-on[i];say('');draw()});
+ g.t.forEach((_,i)=>{const e=$('w'+i);let x0=null,s0;e.onpointerdown=v=>{if(done)return;x0=v.clientX;s0=sh[i];e.setPointerCapture(v.pointerId)};e.onpointermove=v=>{if(x0===null||done)return;const d=Math.round((v.clientX-x0)/(e.getBoundingClientRect().width/11)),n=Math.max(0,Math.min(5,s0+d));if(n!==sh[i]){sh[i]=n;draw()}};e.onpointerup=e.onpointercancel=()=>x0=null});draw()}
+
+function lift(sd){const g=L.lift(sd);let h=g.s.slice(),left=g.max,tr=g.tries,seen=new Set();
+ E(`<div class="bar"><span id="ti"></span><span id="cnt"></span></div><svg id="lf" viewBox="0 0 320 250" style="background:#22302e;border-radius:12px;touch-action:auto"></svg><div class="lb">${[0,1,2,3].map(i=>`<button data-b="${i}">${'가나다라'[i]}<small id="n${i}"></small></button>`).join('')}</div><button class="lite" id="re">처음 높이로 (기회 하나 씀)</button><div id="msg" role="status"></div>`);
+ const Y=v=>222-v*44;$('lf').innerHTML=[0,1,2,3].map(i=>`<path d="M${i*78+16} 20v212m54 0V20" stroke="#40544f" stroke-width="4"/><path d="M${i*78+10} ${Y(g.goal[i])}h66" stroke="#ff5a4e" stroke-width="5" stroke-dasharray="8 5"/><g id="p${i}" style="transition:transform .35s"><rect x="${i*78+14}" y="0" width="58" height="12" rx="3" fill="#ffe25c"/><path d="M${i*78+22} 12h42l-6 8H${i*78+28}z" fill="#c9ab20"/></g><text x="${i*78+43}" y="16" text-anchor="middle" font-size="15" font-weight="700" fill="#dfeae6">${i+1}</text>`).join('');
+ const draw=()=>{$('ti').textContent=`기회 ${tr}번`;$('cnt').textContent=`${left}번 더 누를 수 있음`;h.forEach((v,i)=>$('p'+i).setAttribute('style',`transition:transform .35s;transform:translateY(${Y(v)}px)`));for(let b=0;b<4;b++)$('n'+b).textContent=seen.has(b)?g.w[b].map((v,i)=>v?`${i+1}${v>1?'▲▲':v>0?'▲':'▼'}`:'').filter(x=>x).join(' '):'?'};
+ const back=m=>{tr--;if(!tr){h=g.goal.slice();draw();return end(false,'공연이 시작됐습니다. 위가 맞는 높이였습니다.')}h=g.s.slice();left=g.max;say(m,'bad');draw()};
+ Q('.lb button').forEach((b,i)=>b.onclick=()=>{if(done)return;const n=L.liftGo(g,h,i);seen.add(i);if(!n){say('끝에 걸려 움직이지 않습니다. 이번엔 횟수를 쓰지 않습니다.','bad');draw();return}h=n;left--;say('');draw();if(h.every((v,k)=>v===g.goal[k]))return end(true,'네 대가 모두 맞았습니다. 하린의 리프트가 준비됐습니다.');if(!left)later(()=>back('횟수를 다 썼습니다. 처음 높이로 돌아왔습니다.'),600)});
+ $('re').onclick=()=>{if(!done)back('처음 높이로 돌렸습니다.')};draw()}
+const boot=d=>start(d?.cur??5,d?.seed);window.claude?.hot?.snapshot?.(()=>({cur,seed}));window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data);
+}</script></body></html>
