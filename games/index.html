@@ -50,7 +50,7 @@ svg{display:block;width:100%;touch-action:none;user-select:none;-webkit-user-sel
 .seat{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.seat button{background:var(--sm);padding:6px;min-height:88px;font-size:13px;line-height:1.35;display:flex;flex-direction:column;gap:2px;text-align:start;border:3px solid transparent}
 .seat b{font-size:14px}.seat .sel{border-color:var(--hot)}.seat .g{background:#bdeadd}.seat .c{background:#3a2526;color:#ffe3df}
 .dn{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.dn button,.ps button{background:var(--sm);padding:4px}.dn button{min-height:84px}.dn .on{outline:3px solid var(--hot)}.ps{display:grid;grid-template-columns:repeat(6,1fr);gap:4px}
-.hist{display:flex;flex-direction:column;gap:4px;min-height:120px}.hist div{display:grid;grid-template-columns:repeat(4,34px) 1fr;align-items:center;font-size:14px;background:var(--sm);border-radius:8px;padding:2px 8px}.hist svg{height:36px}
+.hist{display:flex;flex-direction:column;gap:4px;min-height:120px}.hist div{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.hist span{border-radius:8px;padding:3px;background:#c3cac6;opacity:.75}.hist .k1{background:#ffe25c;opacity:1}.hist .k2{background:#4cc7a9;opacity:1}.hist svg{height:40px}
 .shf{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;background:#c9966b;padding:8px;border-radius:10px}.shf button{background:#fff3df;padding:2px;min-height:68px;border:3px solid transparent}.shf .sel{border-color:var(--hot)}.shf.cam{background:#26343a}.shf.cam button{background:#a9bcc0}
 .wv{display:grid;grid-template-columns:48px 1fr;gap:6px;align-items:center}.wv button{background:var(--sm);padding:0;font-weight:700}.wv button[aria-pressed=true]{background:#0f7f6a;color:#fff}.wv svg{background:var(--sm);border-radius:8px;cursor:grab}
 .lb{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.lb button{background:#17211f;color:#fff;min-height:64px;padding:4px;font-weight:700}.lb small{display:block;font-size:13px;font-weight:400;min-height:20px}
@@ -82,8 +82,8 @@ const L={
  orders:(()=>{const a=[];for(let i=0;i<5;i++)for(let j=0;j<5;j++)for(let k=0;k<5;k++)a.push([i,j,k]);return a})(),
  kiosk(seed){const r=RNG(seed);for(;;){const h={p:L.mix([3,4,5,6,7,8,9],r).slice(0,3),e:Math.floor(r()*4)},o=L.orders[Math.floor(r()*125)],n=o[0]+o[1]+o[2];
   if(n<5||n>9||Math.max(...o)<3||!L.EV[h.e][1](o))continue;const T=L.price(h,o);if(L.orders.filter(q=>q[0]+q[1]+q[2]===n&&L.price(h,q)===T).length===1)return{h,o,n,T,tries:4}}},
- // 단톡방: 특징 넷(모자·안경·마스크·가방), 사진 여덟 장, 셋 중 하나는 늘 거짓말
- liar(seed){const r=RNG(seed),ph=L.mix([...Array(16).keys()],r).slice(0,8);return{ph,a:Math.floor(r()*8),liar:Math.floor(r()*3),tries:6}},
+ // 단톡방: 특징 넷(모자·안경·마스크·가방), 모두 둘 이상 걸친 사진 여덟 장(변장이니 맨얼굴은 없음), 셋 중 하나는 늘 거짓말
+ liar(seed){const r=RNG(seed),ph=L.mix([...Array(16).keys()].filter(m=>m&7&&L.bits(m)>1),r).slice(0,8);return{ph,a:Math.floor(r()*8),liar:Math.floor(r()*3),tries:6}},
  say(g,who,q,a=g.a,l=g.liar){const t=q<4?!!(g.ph[a]>>q&1):(l!==(who+q-3)%3);return who===l?!t:t},
  // AI 판별기: 여덟 트랙, 기계는 둘이나 셋
  ai(seed){const r=RNG(seed),k=r()<.4?2:3;return{ai:L.mix([...Array(8).keys()],r).slice(0,k).sort(),tries:5}},
@@ -92,7 +92,8 @@ const L={
   for(let i=0;i<3;i++){const c=Math.floor(r()*n*n),t=N[c][Math.floor(r()*N[c].length)];open.add(L.k(c,t))}
   const d={0:0},q=[0];while(q.length){const c=q.shift();for(const t of N[c])if(open.has(L.k(c,t))&&d[t]===undefined){d[t]=d[c]+1;q.push(t)}}if(d[n*n-1]>=12&&d[n*n-1]<=18)return{n,open,len:d[n*n-1],tries:6}}},
  // 안무 암호: 여섯 동작 중 넷, 겹침 없음
- dance(seed){return{a:L.mix([0,1,2,3,4,5],RNG(seed)).slice(0,4),tries:6}},
+ dance(seed){return{a:L.mix([0,1,2,3,4,5],RNG(seed)).slice(0,4),tries:5}},
+ marks:(a,g)=>g.map((x,i)=>a[i]===x?2:a.includes(x)?1:0),
  score(a,g){let hit=0,near=0;g.forEach((x,i)=>{if(a[i]===x)hit++;else if(a.includes(x))near++});return[hit,near]},
  // 좌석 메모: 3칸 4줄. 확인한 자리만으로 늘 다음 자리가 정해지게 메모를 고른다
  bits(m){let c=0;while(m){c+=m&1;m>>=1}return c},
@@ -132,10 +133,10 @@ const W=x=>(x*100).toLocaleString()+'원';
 const G=[
 {t:'동선 잇기',at:'연습실의 스마트 거울',s:'거울이 하린의 마지막 연습을 기록했지만 몇 순간만 남았습니다. 하린이 밟은 길을 되살립니다.',r:'1에서 시작해 숫자 순서대로 지나며 모든 칸을 한 번씩 밟으세요. 검은 칸막이는 넘을 수 없습니다. 손가락으로 끌면 됩니다. 되돌아가면 지워집니다. 막히면 발자국을 세 번까지 볼 수 있습니다.',run:zip},
 {t:'키오스크',at:'카페의 주문 키오스크',s:'하린이 사흘 전에 주문한 음료를 똑같이 만들면 사장님이 우리 편으로 믿어 줍니다. 옵션 가격은 화면에 나오지 않습니다.',r:'아메리카노 4,000원에 옵션을 넣고 합계를 네 번까지 볼 수 있습니다. 네 할인 중 오늘 적용된 것은 하나뿐입니다. 영수증과 똑같은 주문을 한 번에 결제하세요.',run:kiosk},
-{t:'거짓말 단톡방',at:'막내의 휴대폰',s:'어젯밤 변장하고 숙소에 온 하린을 멤버들이 봤습니다. 그런데 셋 중 한 명은 묻는 말마다 거짓말합니다.',r:'질문은 여섯 번입니다. 거짓말쟁이를 가려내고, 인터폰 사진 여덟 장에서 하린을 고르세요.',run:liar},
+{t:'거짓말 단톡방',at:'막내의 휴대폰',s:'어젯밤 변장하고 숙소에 온 하린을 멤버들이 봤습니다. 모자, 안경, 마스크, 가방 가운데 둘 이상을 걸쳤다는데, 셋 중 한 명은 묻는 말마다 거짓말합니다.',r:'질문은 여섯 번입니다. 거짓말쟁이를 가려내고, 인터폰 사진 여덟 장에서 하린을 고르세요.',run:liar},
 {t:'AI 판별기',at:'녹음실 컴퓨터',s:'타이틀곡 여덟 트랙에 기계 목소리가 숨어 있습니다. 회사 몰래 쓰는 체험판이라 다섯 번만 검사할 수 있습니다.',r:'한 번에 네 트랙까지 골라 검사하면 그중 기계가 몇 개인지만 나옵니다. 기계는 모두 둘이거나 셋입니다. 전부 찾아 표시하세요.',run:ai},
 {t:'암전 미로',at:'불 꺼진 무대 밑',s:'공연 직전 불이 꺼졌습니다. 장비에 부딪히지 않고 마이크 보관함까지 가야 합니다.',r:'시작할 때 조명이 한 번 번쩍입니다. 길을 외우고, 노란 불빛을 손가락으로 끌어 오른쪽 아래까지 가세요. 부딪히면 그 벽만 잠깐 보이고 처음으로 돌아갑니다. 여섯 번 부딪히면 들킵니다.',run:maze},
-{t:'안무 암호',at:'연습실의 스마트 거울',s:'하린이 마지막 연습 영상을 잠가 뒀습니다. 비밀번호는 숫자가 아니라 하린만 아는 네 박자 안무입니다.',r:'동작 넷을 박자에 넣고 거울 앞에서 춰 보세요. 거울은 박자까지 맞은 동작과, 안무에 있지만 박자가 틀린 동작의 수만 알려 줍니다. 같은 동작은 두 번 나오지 않습니다. 기회는 여섯 번입니다.',run:dance},
+{t:'안무 암호',at:'연습실의 스마트 거울',s:'하린이 마지막 연습 영상을 잠가 뒀습니다. 비밀번호는 숫자가 아니라 하린만 아는 네 박자 안무입니다.',r:'동작 넷을 박자에 넣고 거울 앞에서 춰 보세요. 초록은 맞은 박자, 노랑은 안무에 있지만 박자가 다른 동작, 회색은 안무에 없는 동작입니다. 같은 동작은 두 번 나오지 않습니다. 기회는 다섯 번입니다.',run:dance},
 {t:'수상한 손님',at:'카페의 좌석 앱',s:'손님 틈에 하린을 찾는 회사 사람들이 앉아 있습니다. 가게를 봐 주던 윤서가 자리마다 메모를 남겼습니다.',r:'자리를 고르고 손님인지 회사 사람인지 표시하세요. 맞히면 그 자리의 메모가 열립니다. 찍지 않아도 늘 알 수 있는 자리가 있습니다. 세 번 틀리면 눈치챕니다.',run:crowd},
 {t:'달라진 방',at:'숙소의 홈캠',s:'하린이 다녀간 뒤 멤버들이 선반을 급히 치웠습니다. 어제 홈캠 사진과 비교하면 하린이 만진 물건을 알 수 있습니다.',r:'홈캠 사진은 세 번, 한 번에 4초만 볼 수 있습니다. 홈캠은 좌우가 뒤집혀 찍힙니다. 물건 둘을 차례로 눌러 자리를 바꾸고, 어제 모습 그대로 되돌리세요.',run:shelf},
 {t:'파형 겹치기',at:'녹음실의 편집 화면',s:'하린이 버린 녹음은 지워졌지만 전체 파형 그림은 남았습니다. 남은 트랙을 겹쳐 되살립니다.',r:'다섯 트랙 가운데 셋을 켜고, 좌우로 끌어 시작점을 맞추세요. 겹친 높이가 위의 검은 선과 똑같아지면 됩니다.',run:wave},
@@ -204,10 +205,10 @@ const POSE=[['만세','M30 30 14 10M30 30 46 10M30 46 20 62M30 46 40 62'],['날�
 const pose=(i,c='#17211f')=>{const d=i===4?8:0;return`<svg viewBox="0 0 60 68" aria-hidden="true"><path d="${POSE[i][1]}M30 ${28+d}V${46+(d?6:0)}" fill="none" stroke="${c}" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="30" cy="${18+d}" r="8" fill="${c}"/></svg>`};
 function dance(sd){const g=L.dance(sd);let q=[null,null,null,null],cur4=0,busy=false,left=g.tries;const log=[];
  E(`<div class="bar"><span>안무로 잠금 풀기</span><span id="cnt"></span></div><div class="dn" id="bt"></div><div class="ps">${POSE.map((p,i)=>`<button data-p="${i}" aria-label="${p[0]}">${pose(i)}</button>`).join('')}</div><button class="go" id="go">거울 앞에서 추기</button><div id="msg" role="status"></div><div class="hist" id="hi"></div>`);
- const draw=(lit=-1)=>{$('cnt').textContent=`${left}번 남음`;$('bt').innerHTML=q.map((x,i)=>`<button data-b="${i}" class="${(lit<0?i===cur4&&!done:i===lit)?'on':''}" aria-label="${i+1}박자">${x===null?i+1+'박':pose(x,lit===i?'#d23b30':undefined)}</button>`).join('');$('hi').innerHTML=log.map(([a,h,n])=>`<div>${a.map(x=>pose(x)).join('')}<span style="text-align:end">박자까지 <b>${h}</b> · 동작만 <b>${n}</b></span></div>`).join('')};
+ const draw=(lit=-1)=>{$('cnt').textContent=`${left}번 남음`;$('bt').innerHTML=q.map((x,i)=>`<button data-b="${i}" class="${(lit<0?i===cur4&&!done:i===lit)?'on':''}" aria-label="${i+1}박자">${x===null?i+1+'박':pose(x,lit===i?'#d23b30':undefined)}</button>`).join('');$('hi').innerHTML=log.map(([a,h,n])=>`<div>${a.map((x,i)=>`<span class="k${L.marks(g.a,a)[i]}" role="img" aria-label="${POSE[x][0]}: ${['안무에 없음','박자가 다름','맞음'][L.marks(g.a,a)[i]]}">${pose(x)}</span>`).join('')}</div>`).join('')};
  $('bt').onclick=e=>{const b=e.target.closest('button');if(b&&!busy&&!done){cur4=+b.dataset.b;q[cur4]=null;draw()}};
  Q('.ps button').forEach((b,i)=>b.onclick=()=>{if(busy||done)return;const j=q.indexOf(i);if(j>=0)q[j]=null;q[cur4]=i;const k=q.indexOf(null);cur4=k<0?cur4:k;say('');draw()});
- $('go').onclick=()=>{if(busy||done)return;if(q.includes(null))return say('네 박자를 모두 채워 주세요.','bad');busy=true;say('');[0,1,2,3].forEach(i=>later(()=>draw(i),i*330));later(()=>{busy=false;left--;const[h,n]=L.score(g.a,q);log.unshift([q.slice(),h,n]);if(h===4){draw(9);return end(true,'잠금이 풀렸습니다. 하린의 마지막 연습 영상이 열립니다.')}if(!left){q=g.a.slice();draw(9);return end(false,'거울이 잠겼습니다. 위에 보이는 것이 하린의 안무였습니다.')}say(`박자까지 맞은 동작 ${h}개, 박자만 틀린 동작 ${n}개`);draw()},1400)};draw()}
+ $('go').onclick=()=>{if(busy||done)return;if(q.includes(null))return say('네 박자를 모두 채워 주세요.','bad');busy=true;say('');[0,1,2,3].forEach(i=>later(()=>draw(i),i*330));later(()=>{busy=false;left--;const[h,n]=L.score(g.a,q);log.unshift([q.slice(),h,n]);if(h===4){draw(9);return end(true,'잠금이 풀렸습니다. 하린의 마지막 연습 영상이 열립니다.')}if(!left){q=g.a.slice();draw(9);return end(false,'거울이 잠겼습니다. 위에 보이는 것이 하린의 안무였습니다.')}say(`맞은 박자 ${h}개, 박자가 다른 동작 ${n}개`);draw()},1400)};draw()}
 
 function crowd(sd){const g=L.crowd(sd);let known=1<<g.st,sel=-1,miss=0;
  E(`<div class="bar"><span>회사 사람은 모두 ${g.K}명</span><span id="cnt"></span></div><div class="seat" id="se"></div><div class="row"><button class="lite" id="gu">손님이다</button><button class="go" id="co" style="background:#8f2f28">회사 사람이다</button></div><div id="msg" role="status"></div>`);
