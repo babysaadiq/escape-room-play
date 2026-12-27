@@ -1,0 +1,2 @@
+const __vite__mapDeps=(i,m=__vite__mapDeps,d=(m.f||(m.f=["assets/web-BigbucsI.js","assets/main-Ds92skUf.js","assets/index-CFGtQfs6.js"])))=>i.map(i=>d[i]);
+import{c as e}from"./main-Ds92skUf.js";import{t}from"./index-CFGtQfs6.js";var n=e(`App`,{web:()=>t(()=>import(`./web-BigbucsI.js`).then(e=>new e.AppWeb),__vite__mapDeps([0,1,2]))});export{n as App};

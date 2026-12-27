@@ -1,0 +1,9 @@
+{
+  "id": "s2-teaser-1",
+  "enabled": true,
+  "image": "promo/s2-teaser-1.webp",
+  "w": 896,
+  "h": 1200,
+  "ko": { "tag": "시즌 2 예고", "title": "아이돌 하린이 사라졌다", "sub": "1월 28일, 새 이야기가 열립니다" },
+  "en": { "tag": "Season 2", "title": "Harin has vanished", "sub": "A new story opens January 28" }
+}

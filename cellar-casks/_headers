@@ -1,0 +1,5 @@
+# 앱(capacitor://localhost, https://localhost)이 공개 주소에서 시즌 예고 포스터 설정·그림을 받아 간다 (src/net/promo.ts).
+# 그림은 Phaser 텍스처로 쓰므로 교차 출처 허용이 필요하다. 바꾼 포스터가 5분 안에 퍼지도록 캐시는 짧게.
+/promo/*
+  Access-Control-Allow-Origin: *
+  Cache-Control: public, max-age=300
