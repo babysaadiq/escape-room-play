@@ -4,6 +4,6 @@ Composed and arranged for Keyhole (Lowell theme). Rendered with:
 - VSCO 2 Community Edition by Versilian Studios — CC0
 Clock, rain and thunder sounds are synthesized.
 
-Season 2 room loops (s2_practice, s2_cafe) also use:
+Season 2 room loops (s2_practice, s2_cafe, s2_dorm, s2_studio, s2_stage) also use:
 - FreePats Electric Guitar FSBS (clean) and Spanish Classical Guitar — CC0 (https://github.com/freepats)
-- Drums of s2_practice: rendered with MuseScore Studio / Muse Sounds
+- Drums of s2_practice and s2_stage: rendered with MuseScore Studio / Muse Sounds
