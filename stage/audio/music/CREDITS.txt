@@ -3,3 +3,7 @@ Composed and arranged for Keyhole (Lowell theme). Rendered with:
 - Salamander Grand Piano V3 by Alexander Holm — CC BY 3.0 (https://creativecommons.org/licenses/by/3.0/)
 - VSCO 2 Community Edition by Versilian Studios — CC0
 Clock, rain and thunder sounds are synthesized.
+
+Season 2 room loops (s2_practice, s2_cafe) also use:
+- FreePats Electric Guitar FSBS (clean) and Spanish Classical Guitar — CC0 (https://github.com/freepats)
+- Drums of s2_practice: rendered with MuseScore Studio / Muse Sounds
