@@ -1,0 +1,15 @@
+{
+  "id": "s2-teaser-1",
+  "enabled": true,
+  "image": "promo/s2-teaser-1.webp",
+  "w": 896,
+  "h": 1200,
+  "ko": { "tag": "시즌 2 예고", "title": "아이돌 하린이 사라졌다", "sub": "1월 28일, 새 이야기가 열립니다" },
+  "en": { "tag": "Season 2", "title": "Harin has vanished", "sub": "A new story opens January 28" },
+  "es": { "tag": "Temporada 2", "title": "Harin ha desaparecido", "sub": "Una nueva historia, el 28 de enero" },
+  "pt": { "tag": "Temporada 2", "title": "Harin desapareceu", "sub": "Uma nova história em 28 de janeiro" },
+  "fr": { "tag": "Saison 2", "title": "Harin a disparu", "sub": "Une nouvelle histoire le 28 janvier" },
+  "de": { "tag": "Staffel 2", "title": "Harin ist verschwunden", "sub": "Eine neue Geschichte ab 28. Januar" },
+  "ja": { "tag": "シーズン2", "title": "ハリンが消えた", "sub": "1月28日、新しい物語が始まる" },
+  "zh": { "tag": "第二季", "title": "河潾失蹤了", "sub": "1月28日，新故事揭幕" }
+}
