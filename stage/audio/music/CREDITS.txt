@@ -7,3 +7,6 @@ Clock, rain and thunder sounds are synthesized.
 Season 2 room loops (s2_practice, s2_cafe, s2_dorm, s2_studio, s2_stage) also use:
 - FreePats Electric Guitar FSBS (clean) and Spanish Classical Guitar — CC0 (https://github.com/freepats)
 - Drums of s2_practice and s2_stage: rendered with MuseScore Studio / Muse Sounds
+
+Season 2 title loop (idol_theme): "Shadow Trace", generated with Google Flow Music (Lyria) on a Google AI Pro plan
+(commercial use included), then cut and looped for the game.
