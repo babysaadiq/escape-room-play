@@ -1,0 +1,2 @@
+const __vite__mapDeps=(i,m=__vite__mapDeps,d=(m.f||(m.f=["assets/web-BGoW0pzp.js","assets/main-CEVs5vx3.js","assets/index-88aapXFQ.js"])))=>i.map(i=>d[i]);
+import{c as e}from"./main-CEVs5vx3.js";import{t}from"./index-88aapXFQ.js";var n=e(`AppReview`,{web:()=>t(()=>import(`./web-BGoW0pzp.js`).then(e=>new e.AppReviewWeb),__vite__mapDeps([0,1,2]))});export{n as AppReview};
